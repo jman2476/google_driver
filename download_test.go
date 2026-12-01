@@ -2,8 +2,6 @@ package main
 
 import (
 	"testing"
-
-	"google.golang.org/api/drive/v3"
 )
 
 func TestDownloadFile(t *testing.T) {
@@ -19,32 +17,30 @@ func TestDownloadFile(t *testing.T) {
 	}
 
 	cases := []struct {
-		input struct {
-			path   string
-			target string
-			flags  map[string]string
-		}
-		expected    *drive.File
-		expectedErr error
-	}{}
+		path   string
+		target string
+		flags  map[string]string
+
+		expectedPath string
+		expectedErr  error
+	}{
+		{
+			path:        "/test_folder/bubbletea_gui1.gif",
+			target:      "./test_resources/download_target/",
+			expectedErr: nil,
+		},
+	}
 
 	for _, c := range cases {
-		result, err := config.downloadFile(c.input.path, c.input.target, c.input.flags)
+		_, err := config.downloadFile(c.path, c.target, c.flags)
 
-		if err.Error() != c.expectedErr.Error() {
+		if err != nil {
 			t.Errorf(
 				"Fail: error does not match expected\nCase: %s %s \nExpected: %v\nActual: %v\n",
-				c.input.path, c.input.target,
+				c.path, c.target,
 				c.expectedErr, err,
 			)
 		}
-
-		if result.Name != c.expected.Name {
-			t.Errorf(
-				"Fail: result name does not match expedted\nCase: %s %s\nExpected: %s\nActual: %s\n",
-				c.input.path, c.input.target,
-				c.expected.Name, result.Name,
-			)
-		}
+		// add test to look for the expected file
 	}
 }
