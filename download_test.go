@@ -42,5 +42,7 @@ func TestDownloadFile(t *testing.T) {
 			)
 		}
 		// add test to look for the expected file
+
+		// looks for file in target directory
 	}
 }
