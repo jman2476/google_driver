@@ -42,9 +42,7 @@ func TestDownloadFile(t *testing.T) {
 				c.expectedErr, err,
 			)
 		}
-		// add test to look for the expected file
 
-		// looks for file in target directory
 		filename := file.Name
 		filepathToCheck := filepath.Join(c.target, filename)
 		_, _, err = FindFile(filepathToCheck)
