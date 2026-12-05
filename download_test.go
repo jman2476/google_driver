@@ -1,6 +1,7 @@
 package main
 
 import (
+	"path/filepath"
 	"testing"
 )
 
@@ -32,7 +33,7 @@ func TestDownloadFile(t *testing.T) {
 	}
 
 	for _, c := range cases {
-		_, err := config.downloadFile(c.path, c.target, c.flags)
+		file, err := config.downloadFile(c.path, c.target, c.flags)
 
 		if err != nil {
 			t.Errorf(
@@ -44,5 +45,14 @@ func TestDownloadFile(t *testing.T) {
 		// add test to look for the expected file
 
 		// looks for file in target directory
+		filename := file.Name
+		filepathToCheck := filepath.Join(c.target, filename)
+		_, _, err = FindFile(filepathToCheck)
+		if err != nil {
+			t.Errorf(
+				"Fail: error finding file %s: %v",
+				filepathToCheck, err,
+			)
+		}
 	}
 }
